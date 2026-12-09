@@ -5,7 +5,7 @@ import { VERSION } from "../src/version";
 
 describe("GET /health", () => {
   it("returns ok + service + the package version, unauthenticated", async () => {
-    const res = await AuthHandler.fetch(new Request("https://obsv.scriptek.com/health"), env);
+    const res = await AuthHandler.fetch(new Request("https://obsv.example.com/health"), env);
     expect(res.status).toBe(200);
     expect(res.headers.get("content-type")).toContain("application/json");
     const body = (await res.json()) as { ok: boolean; service: string; version: string };

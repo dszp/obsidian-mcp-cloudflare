@@ -44,7 +44,7 @@ describe("POST /authorize", () => {
       "cf-connecting-ip": ip,
     };
     if (cookieCsrf !== null) headers.cookie = `${"obsv_csrf"}=${cookieCsrf}`;
-    return new Request("https://obsv.scriptek.com/authorize", { method: "POST", headers, body });
+    return new Request("https://obsv.example.com/authorize", { method: "POST", headers, body });
   }
 
   // A validly-signed oauthReqInfo blob, as the GET handler would have produced
@@ -68,9 +68,9 @@ describe("POST /authorize", () => {
   });
 
   it("redirects plaintext HTTP to HTTPS (308)", async () => {
-    const res = await AuthHandler.fetch(new Request("http://obsv.scriptek.com/authorize"), env);
+    const res = await AuthHandler.fetch(new Request("http://obsv.example.com/authorize"), env);
     expect(res.status).toBe(308);
-    expect(res.headers.get("location")).toBe("https://obsv.scriptek.com/authorize");
+    expect(res.headers.get("location")).toBe("https://obsv.example.com/authorize");
   });
 
   it("rejects a tampered (unsigned) oauthReqInfo blob with 400", async () => {
